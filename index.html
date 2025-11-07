@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FakeTwitter — Timeline Clone</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./Assets/Twitter clone img.png" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button id="menuToggle" class="burger" aria-label="Menu">☰</button>
+      <h1 class="logo">FakeTwitter</h1>
+      <div class="header-actions">
+        <button id="darkToggle" aria-pressed="false" title="Toggle dark mode">🌙</button>
+        <button id="loginBtn">Log in</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="left-col" id="sidebar">
+      <nav class="nav">
+        <a class="nav-item active">Home</a>
+        <a class="nav-item">Explore</a>
+        <a class="nav-item">Notifications</a>
+        <a class="nav-item">Messages</a>
+        <a class="nav-item">Bookmarks</a>
+      </nav>
+      <div class="profile-card">
+        <div class="avatar-placeholder"></div>
+        <div>
+          <strong>Dylon Shaun Jordaan</strong>
+          <small>@dylonsj</small>
+        </div>
+      </div>
+    </aside>
+
+    <div id="menuOverlay" class="menu-overlay"></div>
+
+    <section class="center-col">
+      <div class="compose">
+        <textarea id="tweetInput" placeholder="What's happening?" maxlength="280" rows="3"></textarea>
+        <div class="compose-controls">
+          <span id="charCount">280</span>
+          <div>
+            <button id="openTweetModal">Make Tweet</button>
+            <button id="postTweetBtn">Tweet</button>
+          </div>
+        </div>
+      </div>
+
+      <ul id="timeline" class="timeline" aria-live="polite"></ul>
+    </section>
+
+    <aside class="right-col">
+      <div class="trends">
+        <h3>Trends</h3>
+        <ul>
+          <li>#BuildInPublic</li>
+          <li>#Zaio</li>
+          <li>#Frontend</li>
+        </ul>
+      </div>
+      <div class="who-to-follow">
+        <h3>Who to follow</h3>
+        <ul>
+          <li><strong>Design Team</strong><br/><small>@designdude</small></li>
+          <li><strong>Code Guru</strong><br/><small>@cguru</small></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>Created by Dylon Shaun Jordaan — 2025 © Zaio</p>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <h2 id="loginTitle">Log in</h2>
+      <form id="loginForm">
+        <label>
+          Username
+          <input id="username" name="username" required />
+        </label>
+        <label>
+          Password
+          <input id="password" name="password" type="password" required />
+        </label>
+        <div class="modal-actions">
+          <button type="submit">Log in</button>
+          <button type="button" id="closeLogin">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tweet Modal -->
+  <div id="tweetModal" class="modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="tweetTitle">
+      <h2 id="tweetTitle">New Tweet</h2>
+      <textarea id="modalTweetText" maxlength="280" rows="6" placeholder="What's happening?"></textarea>
+      <div class="modal-actions">
+        <span id="modalChars">280</span>
+        <button id="modalPost">Post</button>
+        <button id="closeTweetModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
